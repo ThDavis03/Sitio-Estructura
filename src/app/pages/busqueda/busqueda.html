@@ -1,0 +1,101 @@
+<div class="container mt-4">
+
+  <!-- Header Educativo -->
+  <div class="row align-items-center mb-5 fade-in">
+    <div class="col-lg-8">
+      <h1 class="display-5 fw-bold text-primary mb-3">Búsqueda Interna</h1>
+      <p class="lead text-muted">
+        Una herramienta esencial para la usabilidad. Permite a los usuarios saltar directamente al contenido que
+        necesitan sin navegar por menús complejos.
+        <br><small class="text-secondary small">Analogía: Preguntarle a un empleado de la tienda dónde está un producto
+          en lugar de recorrer todos los pasillos.</small>
+      </p>
+    </div>
+    <div class="col-lg-4 d-none d-lg-block text-center">
+      <img src="assets/person-working-html-computer.jpg" class="img-fluid rounded-3 shadow-lg p-2 bg-white"
+        alt="Search Concept" style="width: 200px; height: 200px; object-fit: cover; background-color: #f8f9fa;">
+    </div>
+  </div>
+
+  <hr class="my-5 opacity-25">
+
+  <h3 class="fw-bold mb-4 fade-in" style="animation-delay: 0.1s;">Pruébalo tú mismo</h3>
+
+  <!-- Búsqueda simple -->
+  <div class="card mb-4 border-0 shadow-sm fade-in" style="animation-delay: 0.2s;">
+    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+      <h5 class="fw-bold text-dark"><i class="bi bi-search me-2"></i>Búsqueda por palabras clave</h5>
+    </div>
+    <div class="card-body px-4 pb-4">
+      <div class="input-group input-group-lg">
+        <input class="form-control bg-light border-0" placeholder="Ej: menú, breadcrumbs, mapa..." [(ngModel)]="query"
+          (keyup.enter)="doSearch()" />
+        <button class="btn btn-primary px-4" (click)="doSearch()">Buscar</button>
+        <button class="btn btn-outline-secondary px-3" (click)="clear()" title="Limpiar"><i
+            class="bi bi-x-lg"></i></button>
+      </div>
+      <small class="text-muted d-block mt-2 ms-1">
+        <i class="bi bi-info-circle me-1"></i> Escribe un término y presiona Enter o el botón Buscar.
+      </small>
+    </div>
+  </div>
+
+  <!-- Búsqueda avanzada -->
+  <div class="card mb-4 border-0 shadow-sm fade-in" style="animation-delay: 0.3s;">
+    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+      <h5 class="fw-bold text-dark"><i class="bi bi-sliders me-2"></i>Filtros Avanzados</h5>
+    </div>
+    <div class="card-body px-4 pb-4">
+      <div class="row g-3">
+        <div class="col-12 col-md-4">
+          <label class="form-label small text-muted text-uppercase fw-bold">Tipo de Contenido</label>
+          <select class="form-select bg-light border-0" [(ngModel)]="filters.type" (change)="doSearch()">
+            <option value="todos">Todos</option>
+            <option value="pagina">Página</option>
+            <option value="seccion">Sección</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-8">
+          <label class="form-label small text-muted text-uppercase fw-bold">Sección / Tema</label>
+          <select class="form-select bg-light border-0" [(ngModel)]="filters.section" (change)="doSearch()">
+            <option value="todas">Todas</option>
+            <option *ngFor="let s of sections" [value]="s">{{ s }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resultados -->
+  <div class="card border-0 shadow-sm fade-in" style="animation-delay: 0.4s;">
+    <div class="card-header bg-white border-bottom-0 pt-4 px-4">
+      <h5 class="fw-bold text-dark mb-0">Resultados de la búsqueda</h5>
+    </div>
+    <div class="card-body px-4 pb-4">
+      <ng-container *ngIf="results$ | async as results">
+        <div *ngIf="results.length === 0" class="alert alert-light border text-center p-4">
+          <div class="display-6 text-muted mb-2">🤷‍♂️</div>
+          <p class="mb-0 text-muted">No encontramos nada con esos criterios. ¡Intenta con otra palabra!</p>
+        </div>
+
+        <div *ngIf="results.length > 0" class="list-group list-group-flush">
+          <a *ngFor="let item of results"
+            class="list-group-item list-group-item-action p-3 rounded-3 mb-2 border hover-shadow"
+            [routerLink]="item.path" style="transition: all 0.2s;">
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <div class="fw-bold text-primary mb-1">{{ item.title }}</div>
+                <small class="text-muted d-block">{{ item.description }}</small>
+              </div>
+              <span class="badge rounded-pill text-bg-light border text-secondary px-3 py-2">
+                {{ item.section }}
+              </span>
+            </div>
+          </a>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+</div>

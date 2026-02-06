@@ -1,0 +1,57 @@
+<!-- Encabezado superior. Se mantendrá fijo en todas las páginas. -->
+<header class="topbar p-3 d-flex align-items-center justify-content-between">
+  <div class="d-flex align-items-center">
+    <div class="brand fw-bold fs-4 me-4" style="color: var(--primary-color);">Sitio-Estructura</div>
+
+    <!-- Menú de navegación. -->
+    <nav class="menu d-none d-md-flex gap-3">
+      <a class="nav-link" routerLink="/" routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+      <a class="nav-link" routerLink="/elementos" routerLinkActive="active">Elementos</a>
+      <a class="nav-link" routerLink="/menu" routerLinkActive="active">Menú</a>
+      <a class="nav-link" routerLink="/breadcrumbs" routerLinkActive="active">Breadcrumbs</a>
+      <a class="nav-link" routerLink="/mapa-sitio" routerLinkActive="active">Mapa</a>
+      <a class="nav-link" routerLink="/busqueda" routerLinkActive="active">Búsqueda</a>
+    </nav>
+  </div>
+
+  <div class="d-flex align-items-center gap-3">
+    <!-- Formulario de Búsqueda -->
+    <form class="d-flex" (submit)="$event.preventDefault(); goSearch()">
+      <input class="form-control form-control-sm me-2" placeholder="Buscar..." [(ngModel)]="quickQuery"
+        name="quickQuery" style="max-width: 200px;" />
+      <button class="btn btn-sm btn-outline-primary" type="submit">Ir</button>
+    </form>
+
+    <!-- Botón Cambio de Tema -->
+    <button class="btn btn-sm btn-link text-decoration-none fs-5" (click)="toggleTheme()" title="Cambiar Tema">
+      {{ isDarkTheme ? '☀️' : '🌙' }}
+    </button>
+  </div>
+</header>
+
+<!-- Contenido principal. -->
+<main class="content container py-5" style="min-height: 80vh;">
+  <app-breadcrumb></app-breadcrumb>
+
+  <!-- Wrapper para animaciones -->
+  <div class="fade-in mt-4">
+    <router-outlet></router-outlet>
+  </div>
+</main>
+
+<!-- Pie de página. -->
+<footer class="footer mt-auto">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 text-md-start text-center mb-3 mb-md-0">
+        <h5 class="fw-bold mb-1">Universidad Tecnológica del Centro de Veracruz</h5>
+        <p class="mb-0 text-muted small">Desarrollo Web Profesional</p>
+      </div>
+      <div class="col-md-6 text-md-end text-center">
+        <p class="mb-0">Desarrollado por <strong>David Martinez</strong></p>
+        <small class="text-muted">© 2026 Todos los derechos reservados.</small>
+      </div>
+    </div>
+  </div>
+</footer>

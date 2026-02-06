@@ -1,1 +1,207 @@
-/* You can add global styles to this file, and also import other style files */
+/* Global Styles & Theme Variables */
+:root {
+  /* Tipografía */
+  --font-primary: 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Animaciones */
+  --transition-speed: 0.3s;
+
+  /* Tema Claro (default) */
+  --bg-color: #f8f9fa;
+  --text-color: #212529;
+  --primary-color: #0d6efd;
+  --secondary-color: #6c757d;
+  --accent-color: #0d6efd;
+  --card-bg: #ffffff;
+  --border-color: #dee2e6;
+  --shadow-color: rgba(0, 0, 0, 0.05);
+  --nav-bg: #ffffff;
+  --footer-bg: #e9ecef;
+}
+
+/* Tema Oscuro */
+:root[data-theme='dark'] {
+  --bg-color: #121212;
+  --text-color: #e0e0e0;
+  --primary-color: #bb86fc;
+  --secondary-color: #03dac6;
+  --accent-color: #bb86fc;
+  --card-bg: #1e1e1e;
+  --border-color: #333333;
+  --shadow-color: rgba(0, 0, 0, 0.5);
+  --nav-bg: #1e1e1e;
+  --footer-bg: #181818;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  line-height: 1.6;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+/* Utilidades */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 6px var(--shadow-color);
+  transition: transform 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px var(--shadow-color);
+}
+
+a {
+  text-decoration: none;
+  color: var(--primary-color);
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+/* Layout Specific Overrides handled here to keep styles.css clean but effective globally */
+.topbar {
+  background-color: var(--nav-bg) !important;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.footer {
+  background-color: var(--footer-bg) !important;
+  color: var(--text-color);
+  border-top: 1px solid var(--border-color);
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.form-control {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+.form-control:focus {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Dark Mode Bootstrap Overrides */
+[data-theme='dark'] .text-dark {
+  color: #e0e0e0 !important;
+}
+
+[data-theme='dark'] .text-muted {
+  color: #adb5bd !important;
+}
+
+[data-theme='dark'] .bg-light {
+  background-color: #2b3035 !important;
+  color: #e0e0e0;
+}
+
+[data-theme='dark'] .bg-white {
+  background-color: var(--card-bg) !important;
+  color: #e0e0e0;
+}
+
+[data-theme='dark'] .border {
+  border-color: var(--border-color) !important;
+}
+
+[data-theme='dark'] .list-group-item {
+  background-color: #2b3035;
+  color: #e0e0e0;
+  border-color: var(--border-color);
+}
+
+[data-theme='dark'] .list-group-item-action:hover {
+  background-color: #343a40;
+  color: #fff;
+}
+
+[data-theme='dark'] .card-header {
+  border-bottom-color: var(--border-color);
+}
+
+[data-theme='dark'] .alert-light {
+  background-color: #2b3035;
+  border-color: #343a40;
+  color: #e0e0e0;
+}
+
+[data-theme='dark'] .form-select {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  border-color: var(--border-color);
+}
+
+/* texto en modo oscuro */
+[data-theme='dark'] body,
+[data-theme='dark'] p,
+[data-theme='dark'] h1,
+[data-theme='dark'] h2,
+[data-theme='dark'] h3,
+[data-theme='dark'] h4,
+[data-theme='dark'] h5,
+[data-theme='dark'] h6,
+[data-theme='dark'] span,
+[data-theme='dark'] div,
+[data-theme='dark'] li,
+[data-theme='dark'] a:not(.btn) {
+  color: #e0e0e0;
+}
+
+/* texto blanco en modo oscuro */
+[data-theme='dark'] .text-white {
+  color: #ffffff !important;
+}
+
+/* botones */
+[data-theme='dark'] .btn-primary {
+  color: #ffffff;
+}
+
+[data-theme='dark'] .btn-outline-primary,
+[data-theme='dark'] .btn-outline-success,
+[data-theme='dark'] .btn-outline-warning {
+  color: #e0e0e0;
+  border-color: #e0e0e0;
+}
+
+[data-theme='dark'] .btn-outline-primary:hover,
+[data-theme='dark'] .btn-outline-success:hover,
+[data-theme='dark'] .btn-outline-warning:hover {
+  color: #121212;
+}
